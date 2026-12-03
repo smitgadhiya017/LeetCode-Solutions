@@ -1,13 +1,23 @@
 class Solution:
     def singleNumber(self, nums: list[int]) -> int:
-        freq = {}
+        # freq = {}
+
+        # for i in nums:
+        #     if i not in freq:
+        #         freq[i] = 1
+        #     else:
+        #         freq[i] += 1
+
+        # for n,c in freq.items():
+        #     if c == 1:
+        #         return n
+
+        ans = set()
 
         for i in nums:
-            if i not in freq:
-                freq[i] = 1
+            if i in ans:
+                ans.remove(i)
             else:
-                freq[i] += 1
+                ans.add(i)
 
-        for n,c in freq.items():
-            if c == 1:
-                return n
+        return ans.pop()
