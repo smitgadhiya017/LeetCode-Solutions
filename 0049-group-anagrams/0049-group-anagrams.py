@@ -1,4 +1,3 @@
-# from collection import defaultdict
 class Solution(object):
     def groupAnagrams(self, strs):
         """
@@ -7,8 +6,8 @@ class Solution(object):
         """
         ans = defaultdict(list)
 
-        for i in strs:
-            key = ''.join(sorted(i))
-            ans[key].append(i)
+        for word in strs:
+            key = ''.join(sorted(word))
+            ans[key].append(word)
 
         return ans.values()
