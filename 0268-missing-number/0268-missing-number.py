@@ -1,8 +1,15 @@
 class Solution:
     def missingNumber(self, nums: List[int]) -> int:
-        n = len(nums)
+        # n = len(nums)
 
-        expected_sum = n * (n + 1) // 2
-        actual_sum = sum(nums)
+        # expe_total = n * (n + 1) // 2
+        # total = 0
+        # for i in range(len(nums)):
+        #     total += nums[i]
 
-        return expected_sum - actual_sum
+        # return expe_total - total
+
+        ans = set(nums)
+        for i in range(len(nums)+1):
+            if i not in ans:
+                return i
