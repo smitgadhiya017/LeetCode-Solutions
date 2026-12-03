@@ -1,11 +1,13 @@
 class Solution:
-    def singleNumber(self, nums: List[int]) -> int:
-        ans = defaultdict(int)
+    def singleNumber(self, nums: list[int]) -> int:
+        freq = {}
 
         for i in nums:
-            ans[i] += 1
+            if i not in freq:
+                freq[i] = 1
+            else:
+                freq[i] += 1
 
-        for n,c in ans.items():
+        for n,c in freq.items():
             if c == 1:
                 return n
-        
