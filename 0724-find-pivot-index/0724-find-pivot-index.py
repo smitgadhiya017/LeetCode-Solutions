@@ -1,5 +1,5 @@
 class Solution:
-    def pivotIndex(self, nums: List[int]) -> int:
+    def pivotIndex(self, nums: list[int]) -> int:
         n = len(nums)
         left = [0] * n
         right = [0] * n
@@ -15,5 +15,5 @@ class Solution:
         for i in range(n):
             if left[i] == right[i]:
                 return i
-        return -1
         
+        return -1
