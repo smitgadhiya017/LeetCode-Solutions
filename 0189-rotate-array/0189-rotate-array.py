@@ -5,9 +5,18 @@ class Solution:
         """
         n = len(nums)
         k = k % n
-        ans = [0] * n
+        nums.reverse()
 
-        for i in range(n):
-            ans[(i + k) % n] = nums[i]
+        i = 0
+        j = k - 1
+        while i <= j:
+            nums[i],nums[j] = nums[j],nums[i]
+            i += 1
+            j -= 1
 
-        nums[:] = ans
+        i = k
+        j = n - 1
+        while i <= j:
+            nums[i],nums[j] = nums[j],nums[i]
+            i += 1
+            j -= 1
