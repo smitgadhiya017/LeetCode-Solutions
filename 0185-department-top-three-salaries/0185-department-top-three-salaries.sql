@@ -1,17 +1,14 @@
 # Write your MySQL query statement below
-with cte as(
-    select *,
-    dense_rank() over(
-        partition by departmentId
-        order by salary desc
-    ) as rnk
-    from Employee
-)
 select
     d.name as Department,
-    c.name as Employee,
-    c.salary as Salary
-from cte c
+    e.name as Employee,
+    e.salary as Salary
+from Employee e
 join Department d
-on c.departmentId = d.id
-where c.rnk <= 3
+on e.departmentId = d.id
+where 3 >(
+    select count(distinct e2.salary)
+    from Employee e2
+    where e.departmentId = e2.departmentId
+    and e2.salary > e.salary
+)
