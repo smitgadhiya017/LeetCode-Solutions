@@ -7,7 +7,7 @@ class Solution(object):
         ans = defaultdict(list)
 
         for word in strs:
-            key = ''.join(sorted(word))
+            key = "".join(sorted(word))
             ans[key].append(word)
 
         return ans.values()
