@@ -2,11 +2,11 @@ with cte as(
     select *,
     sum(weight) over(
         order by turn
-    ) as total_weight
+    ) as run_weight
     from Queue
 )
 select person_name
 from cte
-where total_weight <= 1000 
-order by total_weight desc
+where run_weight <= 1000
+order by run_weight desc
 limit 1
