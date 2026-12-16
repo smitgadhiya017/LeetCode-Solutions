@@ -4,10 +4,14 @@ class Solution(object):
         :type strs: List[str]
         :rtype: List[List[str]]
         """
-        ans = defaultdict(list)
+        freq = {}
 
         for word in strs:
-            key = "".join(sorted(word))
-            ans[key].append(word)
+            key= "".join(sorted(word))
+            
+            if key in freq:
+                freq[key].append(word)
+            else:
+                freq[key] = [word]
 
-        return ans.values()
+        return list(freq.values())
