@@ -4,14 +4,14 @@ class Solution(object):
         :type strs: List[str]
         :rtype: List[List[str]]
         """
-        freq = {}
+        group = {}
 
         for word in strs:
-            key= "".join(sorted(word))
-            
-            if key in freq:
-                freq[key].append(word)
-            else:
-                freq[key] = [word]
+            key = "".join(sorted(word))
 
-        return list(freq.values())
+            if key in group:
+                group[key].append(word)
+            else:
+                group[key] = [word]
+
+        return group.values()
