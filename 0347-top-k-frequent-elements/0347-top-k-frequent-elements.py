@@ -1,11 +1,13 @@
-from collections import Counter
 class Solution:
-    def topKFrequent(self, nums: List[int], k: int) -> List[int]:
-        freq = Counter(nums)
+    def topKFrequent(self, nums: list[int], k: int) -> list[int]:
+        freq = {}
 
-        ans = []
+        for num in nums:
+            if num not in freq:
+                freq[num] = 1
+            else:
+                freq[num] += 1
 
-        for num, count in freq.most_common(k):
-            ans.append(num)
+        ans = sorted(freq.items(), key=lambda x: x[1], reverse=True)
 
-        return ans 
+        return [x[0] for x in ans[:k]]
