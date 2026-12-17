@@ -1,19 +1,16 @@
+# Write your MySQL query statement below
 (
-    select 
-        u.name as results 
+    select u.name as results
     from Users u
     join MovieRating mr
     on u.user_id = mr.user_id
     group by u.user_id
-    order by count(mr.user_id) desc, u.name asc
+    order by count(u.user_id) desc, u.name asc
     limit 1
 )
-
 union all
-
 (
-    select 
-        m.title as results 
+    select m.title as result
     from Movies m
     join MovieRating mr
     on m.movie_id = mr.movie_id
