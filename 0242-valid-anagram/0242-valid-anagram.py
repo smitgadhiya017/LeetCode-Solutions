@@ -17,7 +17,6 @@ class Solution:
                 freq[ch] -= 1
 
                 if freq[ch] == 0:
-                    freq.pop(ch) 
+                    freq.pop(ch)
 
         return len(freq) == 0
-          
