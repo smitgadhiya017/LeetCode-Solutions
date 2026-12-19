@@ -9,6 +9,6 @@ on e.departmentId = d.id
 where 3 >(
     select count(distinct e2.salary)
     from Employee e2
-    where e.departmentId = e2.departmentId
+    where e2.departmentId = e.departmentId
     and e2.salary > e.salary
 )
