@@ -1,10 +1,12 @@
 class Solution:
     def lengthOfLastWord(self, s: str) -> int:
-        str1 = s.strip()
+        s1 = s.strip()
+        n = len(s1)
         c = 0
-        for i in range(len(str1)-1,-1,-1):
-            if str1[i] != ' ':
+        for i in range(n-1, -1, -1):
+            if s1[i] != ' ':
                 c += 1
-            else: 
+            else:
                 break
+
         return c
