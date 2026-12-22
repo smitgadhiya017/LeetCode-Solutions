@@ -9,12 +9,12 @@ class Solution:
                 freq[ch] += 1
 
         for ch in ransomNote:
-            if ch in freq:
+            if ch not in freq:
+                return False
+            else:
                 freq[ch] -= 1
 
                 if freq[ch] == 0:
                     freq.pop(ch)
-            else:
-                return False
 
         return True
