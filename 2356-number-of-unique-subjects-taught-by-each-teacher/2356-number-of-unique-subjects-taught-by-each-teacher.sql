@@ -1,6 +1,6 @@
 # Write your MySQL query statement below
-select 
+select
     teacher_id,
     count(distinct subject_id) as cnt
-from Teacher
+from teacher
 group by teacher_id
